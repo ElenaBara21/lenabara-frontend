@@ -109,6 +109,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             window.__initGoogleAds = window.__initGoogleAds || function () {
               console.warn("Google Search Ads snippet is not configured yet.");
             };
+
+            if (${isLenaShelepova}) {
+              (function loadMetaPixel() {
+                if (window.fbq) return;
+                var n = window.fbq = function () {
+                  n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+                };
+                if (!window._fbq) window._fbq = n;
+                n.push = n;
+                n.loaded = true;
+                n.version = "2.0";
+                n.queue = [];
+                var script = document.createElement("script");
+                script.async = true;
+                script.src = "https://connect.facebook.net/en_US/fbevents.js";
+                var firstScript = document.getElementsByTagName("script")[0];
+                firstScript.parentNode.insertBefore(script, firstScript);
+                n("init", "3854774788018982");
+                n("track", "PageView");
+              })();
+            }
           };
         `}</Script>
         <Script
